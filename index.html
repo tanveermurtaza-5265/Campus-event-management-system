@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>CampusHub</span>
+        </div>
+        <nav>
+            <button onclick="showSection('dashboard')" class="nav-btn active">
+                <i class="fas fa-th-large"></i> Dashboard
+            </button>
+            <button onclick="showSection('navigation')" class="nav-btn">
+                <i class="fas fa-route"></i> Navigation
+            </button>
+            <button onclick="showSection('tickets')" class="nav-btn">
+                <i class="fas fa-ticket-alt"></i> My Tickets
+            </button>
+            <button onclick="showSection('admin')" class="nav-btn">
+                <i class="fas fa-plus-circle"></i> Create Event
+            </button>
+        </nav>
+    </div>
+
+    <div class="main-container">
+        
+        <section id="dashboard" class="content-section active">
+            <div class="header">
+                <h1>Active Events</h1>
+                <p>Find and join the latest campus activities.</p>
+            </div>
+            <div id="event-grid" class="grid">
+                </div>
+        </section>
+
+        <section id="navigation" class="content-section">
+            <div class="header">
+                <h1>Campus Map & Routes</h1>
+            </div>
+            <div class="map-box">
+                <div id="map-display">
+                    <i class="fas fa-map-marked-alt fa-3x"></i>
+                    <p id="route-text">Select an event venue to see the path.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tickets" class="content-section">
+            <div class="header">
+                <h1>My Registrations</h1>
+            </div>
+            <div id="ticket-grid" class="grid">
+                </div>
+        </section>
+
+        <section id="admin" class="content-section">
+            <div class="header">
+                <h1>Event Organizer Panel</h1>
+            </div>
+            <form id="add-event-form" class="form-card">
+                <div class="input-group">
+                    <label>Event Name</label>
+                    <input type="text" id="ev-name" placeholder="e.g. Annual Cricket League" required>
+                </div>
+                <div class="input-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" id="ev-date" required>
+                </div>
+                <div class="input-group">
+                    <label>Venue (Location)</label>
+                    <input type="text" id="ev-venue" placeholder="e.g. Main Auditorium" required>
+                </div>
+                <button type="submit" class="submit-btn">Publish Event</button>
+            </form>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
